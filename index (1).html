@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0f17">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<title>BAPU NO TRADER</title>
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#0b0f17;--card:#131a26;--card2:#1a2332;--line:#243044;--tx:#e6ebf5;--mut:#8a97ad;--up:#22c55e;--dn:#ef4444;--wait:#f5b324;--acc:#3b82f6}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 96px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+h1{font-size:17px;margin:0;letter-spacing:.08em}h1 span{color:var(--acc)}
+.demo{background:#3a2a05;border:1px solid #6b4d0a;color:var(--wait);border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);padding:4px;border-radius:12px;margin-bottom:12px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px}
+.tabs button{background:none;border-radius:9px;font-weight:600;color:var(--mut)}
+.tabs button.on{background:var(--acc);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin:0 0 10px;font-weight:600}
+.wl{display:grid;gap:6px}
+.row{display:flex;justify-content:space-between;align-items:center;background:var(--card2);border:1px solid transparent;border-radius:10px;padding:10px 12px;width:100%;text-align:left}
+.row.on{border-color:var(--acc)}
+.row b{display:block}.row small{color:var(--mut)}
+.r{text-align:right}.up{color:var(--up)}.dn{color:var(--dn)}.wt{color:var(--wait)}
+.tf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.tf button{background:var(--card2);border-radius:9px;color:var(--mut);font-weight:600}
+.tf button.on{background:var(--acc);color:#fff}
+canvas{width:100%;height:240px;display:block;border-radius:8px;background:#0e1420}
+.head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.price{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.sig{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.badge{font-size:20px;font-weight:800;padding:8px 18px;border-radius:10px;letter-spacing:.06em}
+.badge.LONG{background:rgba(34,197,94,.15);color:var(--up);border:1px solid var(--up)}
+.badge.SHORT{background:rgba(239,68,68,.15);color:var(--dn);border:1px solid var(--dn)}
+.badge.WAIT{background:rgba(245,179,36,.15);color:var(--wait);border:1px solid var(--wait)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv{background:var(--card2);border-radius:10px;padding:8px 10px}
+.kv small{display:block;color:var(--mut);font-size:11px}.kv b{font-variant-numeric:tabular-nums}
+.why{color:var(--mut);font-size:13px;margin:10px 0 0}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ok{background:var(--up);color:#04130a;font-weight:700;border-radius:10px}
+.no{background:var(--card2);color:var(--dn);border:1px solid var(--dn);font-weight:700;border-radius:10px}
+button:disabled{opacity:.35;cursor:not-allowed}
+.pos{background:var(--card2);border-radius:10px;padding:10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pos small{color:var(--mut)}.cl{background:var(--line);border-radius:8px;padding:0 12px;min-height:36px}
+.empty{color:var(--mut);font-size:13px}
+.log{font-size:12px;color:var(--mut);margin:4px 0}
+.tv{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;min-height:44px;border-radius:10px;background:var(--card2);border:1px solid var(--acc);color:var(--acc);font-weight:700;text-decoration:none}
+input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--tx);font:700 16px system-ui;padding:6px 0;min-height:40px;outline:0}input:focus{border-color:var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{background:var(--card2);border-radius:20px;padding:0 14px;min-height:36px;color:var(--mut);font-weight:600}
+.bar{height:12px;background:var(--card2);border-radius:8px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:0;background:var(--up);transition:width .4s}
+.off{display:none!important}
+select{width:100%;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px;font:600 15px system-ui}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav button{flex:1;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:var(--mut);font-size:11px;font-weight:600}
+#nav button.on{color:var(--acc)}#nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+h1,h1 span{background:linear-gradient(90deg,#ff9933,#f5c542 55%,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mantra{text-align:center;font:400 18px/1.3 'Yatra One','Tiro Devanagari Hindi','Noto Serif Devanagari',serif;color:#f5c542;text-shadow:0 0 12px rgba(255,153,51,.45);margin:2px 0 10px}
+.tabs{background:#0f1522;border:1px solid var(--line)}.tabs button{background:var(--card2);border:1px solid var(--line);font-size:15px}
+#t-crypto{color:#f9b45c}#t-nse{color:#6fe0a0}
+#t-crypto.on{background:linear-gradient(135deg,#f7931a,#ff4d6d);color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(247,147,26,.45)}
+#t-nse.on{background:linear-gradient(135deg,#ff9933,#12a150);color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(18,161,80,.4)}
+.dot{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 16px system-ui;color:#fff;font-style:normal;flex:none;box-shadow:0 0 12px rgba(255,255,255,.12)}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#7a2e08 0,#2a0f2e 55%,#0b0f17 100%);transition:opacity .7s,transform .7s}
+#splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#splash .glow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,153,51,.55),transparent 70%);animation:pulse 2.4s ease-in-out infinite}
+#splash .pray{font-size:56px;position:relative;animation:rise 1s ease both}
+#splash .sh{position:relative;font:400 clamp(28px,8.5vw,44px)/1.35 'Yatra One','Tiro Devanagari Hindi','Noto Serif Devanagari',serif;background:linear-gradient(180deg,#fff3b0,#ffb347 55%,#ff6a3d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,153,51,.6));animation:rise 1.2s .3s ease both}
+#splash .sub{position:relative;letter-spacing:.35em;font-size:13px;font-weight:700;color:#34d399;animation:rise 1.2s .8s ease both}
+#splash .tap{position:absolute;bottom:calc(36px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--mut);animation:rise 1s 1.4s ease both}
+@keyframes pulse{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+select{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--tx);font:600 15px system-ui;min-height:40px}option{background:#131a26}
+.card{box-shadow:0 2px 14px rgba(0,0,0,.28)}
+.note{font-size:11px;color:var(--mut);text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<div id="splash"><div class="glow"></div><div class="pray">🙏</div><div class="sh">।। कष्टभंजन देव सत्य से ।।</div><div class="sub">BAPU NO TRADER</div><div class="tap">tap to continue</div></div>
+<div class="wrap">
+<header><h1>BAPU NO <span>TRADER</span></h1><div class="small wt" style="font-size:12px"><span id="hs">● DEMO</span></div></header>
+<div class="mantra">।। कष्टभंजन देव सत्य से ।।</div>
+<div class="demo"><b>PAPER TRADING ONLY.</b> Crypto prices and charts load live from Delta Exchange public data (tag shows LIVE); if that fails, or for NSE stocks, demo data is used and tagged DEMO. No broker is connected, no real orders are placed, no API keys are needed. Not financial advice.</div>
+<div class="tabs"><button id="t-crypto" class="on">₿ Crypto</button><button id="t-nse">📈 NSE India</button></div>
+
+<div class="card" data-v="home"><h2>Dashboard</h2><div class="grid" id="stg"></div></div>
+
+<div class="card"><h2>Paper trading settings (demo money)</h2>
+<div class="grid"><label class="kv"><small>Money invested (demo capital)</small><input id="cap" type="number" inputmode="decimal" min="100" step="1000"></label><label class="kv"><small>Risk per trade (%)</small><input id="rsk" type="number" inputmode="decimal" min="0.1" max="5" step="0.1"></label></div>
+<div class="chips" id="chips"></div>
+<div class="log">Position size = (capital × risk %) ÷ distance to stop loss, capped at your capital. Virtual money only.</div></div>
+
+<div class="card"><h2 id="wlTitle">Watchlist</h2><div class="wl" id="wl"></div></div>
+
+<div class="card">
+  <div class="head"><div><b id="cSym"></b><div class="price" id="cPrice"></div><div class="log" id="src"></div></div><div class="r" id="cChg"></div></div>
+  <div class="tf" id="tf"></div>
+  <canvas id="cv"></canvas>
+  <div class="log">Demo candles · lines: <span style="color:#f5b324">EMA 9</span> · <span style="color:#a78bfa">EMA 21</span></div>
+  <a class="tv" id="tv" href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">Open in TradingView ↗</a>
+  <div class="log" style="text-align:center">Opens the real TradingView chart. Use its Paper Trading for a demo account.</div>
+</div>
+
+<div class="card">
+  <h2>AI Analysis (demo logic)</h2>
+  <div class="sig"><div class="badge" id="badge"></div><div id="conf" class="log" style="font-size:13px"></div></div>
+  <div class="grid" id="lv"></div>
+  <p class="why" id="why"></p>
+  <label class="log" style="display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" id="lo" style="width:22px;min-height:22px;border:0;accent-color:#3b82f6"> Paper trade only on LIVE data</label><div class="log wt" id="lowarn"></div>
+  <div class="acts"><button class="ok" id="appr">✓ Approve paper trade</button><button class="no" id="rej">✕ Reject</button></div>
+  <label class="log" style="display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="au" style="width:22px;min-height:22px;border:0;accent-color:#3b82f6"> <b>AI auto-trade (paper only)</b></label>
+  <div class="log">When ON, AI opens a paper trade by itself on any live crypto coin (this one first, then the others), only if the signal passes all filters and your limits. Real orders are never sent.</div>
+  <div class="grid" style="margin-top:10px"><label class="kv"><small>Max trades per day</small><input id="mt" type="number" inputmode="decimal"></label><label class="kv"><small>Amount per trade (0 = use risk %)</small><input id="am" type="number" inputmode="decimal"></label></div>
+  <div class="grid" style="margin-top:14px"><label class="kv"><small>Risk per trade (%)</small><input id="rk2" type="number" inputmode="decimal" step="0.1"></label><label class="kv"><small>Reward : Risk (target)</small><input id="rr2" type="number" inputmode="decimal" step="0.5"></label></div>
+  <div class="log" style="margin-top:14px"><b>Capital</b> · now <b id="capNow"></b> (demo money)</div>
+  <div class="acts"><input id="addc" type="number" inputmode="decimal" placeholder="Add capital"><button class="ok" id="addb">+ Add</button></div>
+  <div class="log" style="margin-top:14px"><b>Manual paper order</b> · stop loss is added automatically and quantity is capped to your risk limit</div>
+  <input id="mq" type="number" inputmode="decimal" placeholder="Quantity (blank = auto size)">
+  <div class="acts"><button class="ok" id="mb">BUY</button><button class="no" id="ms">SELL</button></div>
+</div>
+
+<div class="card"><h2>1-Year Target Tracker (paper)</h2>
+<div class="grid"><label class="kv"><small>Target profit in 1 year (₹)</small><input id="gt" type="number" inputmode="decimal"></label><label class="kv"><small>USD → ₹ rate (crypto P&amp;L)</small><input id="fx" type="number" inputmode="decimal"></label><label class="kv"><small>Period (months)</small><input id="gm" type="number" inputmode="decimal"></label></div>
+<div class="bar"><i id="gbar"></i></div><div class="grid" id="gsum"></div>
+<button class="cl" id="grs" style="margin-top:10px">Reset tracker (new 1-year period)</button>
+<div class="log">Tracks only your paper trades: booked P&amp;L from closed trades + open P&amp;L. A target is a goal, not a promise.</div></div>
+
+<div class="card" data-v="settings"><h2>Delta Exchange connection</h2>
+<label class="kv"><small>Exchange region</small><select id="rgn"><option value="auto">Auto (India, then Global)</option><option value="in">Delta Exchange India</option><option value="gl">Delta Exchange Global</option></select></label>
+<button class="ok" id="dtest" style="width:100%;margin-top:10px;border-radius:10px">Test Delta connection</button>
+<div class="log" id="dstat" style="margin-top:8px">Not tested yet.</div>
+<div class="log">Connected means live market data (read-only, no key). Your Delta account balance and real orders are NOT connected: that needs a private API key kept on a secure server. Never type an API secret into this app.</div></div>
+<div class="card" data-v="settings"><h2>My Delta balance → capital (read-only)</h2>
+<input id="wurl" placeholder="https://your-worker.workers.dev">
+<button class="ok" id="wbal" style="width:100%;margin-top:10px;border-radius:10px">Use my Delta balance as capital</button>
+<div class="log" id="wst" style="margin-top:8px"></div>
+<div class="log">Needs the small private proxy file <b>delta-worker.js</b>, which keeps a READ-ONLY API key safe. Never paste an API key or secret here. Trades stay paper-only: sized from your capital, no real orders are sent.</div></div>
+<div class="card" data-v="settings"><h2>🛡 Risk guard (limit losses)</h2>
+<div class="grid"><label class="kv"><small>Max daily loss (% of capital)</small><input id="rd" type="number" inputmode="decimal"></label><label class="kv"><small>Max open trades</small><input id="ro" type="number" inputmode="decimal"></label><label class="kv"><small>Min AI confidence (%)</small><input id="rc" type="number" inputmode="decimal"></label></div>
+<label class="log" style="display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" id="rb" style="width:22px;min-height:22px;border:0;accent-color:#3b82f6"> Book 50% at Target 1 and move stop loss to entry</label>
+<div class="log">New trades pause when a limit is hit. This reduces losses but cannot remove them. Risk per trade is on the Home screen (default 0.5%).</div></div>
+<div class="card" data-v="settings"><h2>Caption</h2><input id="capIn" maxlength="60"><div class="log">Shown on the opening screen and on Home. Edit and it saves automatically.</div></div>
+
+<div class="card"><h2>Paper positions</h2><div id="pos"></div></div>
+<div class="card"><h2>Decision log</h2><div id="log"></div></div>
+<div class="note">BAPU NO TRADER · simulated environment for learning only</div>
+</div>
+<nav id="nav">
+<button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+<button data-t="chart"><svg viewBox="0 0 24 24"><path d="M7 3v3M7 15v4M17 5v2M17 17v3"/><rect x="5" y="6" width="4" height="9" rx="1"/><rect x="15" y="7" width="4" height="10" rx="1"/></svg><span>Chart &amp; AI</span></button>
+<button data-t="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Settings</span></button>
+</nav>
+
+<script>
+const SYMS={
+ crypto:[{s:'BTCUSD',n:'Bitcoin',p:67200,v:1,c:'$'},{s:'ETHUSD',n:'Ethereum',p:3480,v:1.2,c:'$'},{s:'XAUtUSD',n:'Tether Gold',p:2655,v:.4,c:'$'},{s:'TSLAxUSD',n:'Tesla xStock',p:350,v:1.3,c:'$'}],
+ nse:[{s:'RELIANCE',n:'Reliance Industries',p:2910,v:.5,c:'₹'},{s:'TCS',n:'Tata Consultancy',p:4120,v:.45,c:'₹'},{s:'HDFCBANK',n:'HDFC Bank',p:1655,v:.5,c:'₹'},{s:'INFY',n:'Infosys',p:1795,v:.55,c:'₹'},{s:'SBIN',n:'State Bank of India',p:812,v:.6,c:'₹'}]};
+const TFV={'5m':.0014,'15m':.0024,'1h':.005,'4h':.01};
+const ALL=[...SYMS.crypto,...SYMS.nse];
+const COL={BTCUSD:'#f7931a',ETHUSD:'#7c6cf0',XAUtUSD:'#e0a800',TSLAxUSD:'#e11d48',RELIANCE:'#2f7de1',TCS:'#e0457b',HDFCBANK:'#0ea5b7',INFY:'#22a55a',SBIN:'#8b5cf6'};
+const price={},open={};ALL.forEach(x=>{price[x.s]=x.p;open[x.s]=x.p*(1+(hash(x.s)%100-50)/5000)});
+let market='crypto',cur=SYMS.crypto[0],tf='15m',candles=[],sig=null,positions=[],logs=[],capital=100000,riskPct=.5,goal=60000,fx=85,realized=0,gStart=Date.now();
+const $=id=>document.getElementById(id);
+try{const d=JSON.parse(localStorage.getItem('dat')||'null');if(d){positions=d.positions||[];logs=d.logs||[];capital=d.capital||capital;riskPct=d.riskPct||riskPct;goal=d.goal||goal;fx=d.fx||fx;realized=d.realized||0;gStart=d.gStart||gStart}}catch(e){}
+function save(){try{localStorage.setItem('dat',JSON.stringify({positions,logs,capital,riskPct,goal,fx,realized,gStart}))}catch(e){}}
+function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fmt(n,c=cur.c){return c+n.toLocaleString('en-IN',{maximumFractionDigits:n<100?2:1,minimumFractionDigits:n<100?2:0})}
+function gen(){
+ const r=rng(hash(cur.s+tf)),vol=TFV[tf]*cur.v,out=[];let p=1,trend=0;
+ for(let i=0;i<60;i++){
+  if(i%15==0)trend=(r()-.5)*vol*.8;
+  const o=p,c=o*(1+trend+(r()-.5)*vol*2),h=Math.max(o,c)*(1+r()*vol*.6),l=Math.min(o,c)*(1-r()*vol*.6);
+  out.push({o,h,l,c});p=c}
+ const k=price[cur.s]/p;out.forEach(x=>{x.o*=k;x.h*=k;x.l*=k;x.c*=k});return out}
+function ema(a,n){const k=2/(n+1);let e=a[0];return a.map(v=>e=v*k+e*(1-k))}
+function rsi(a,n=14){let g=0,l=0;for(let i=a.length-n;i<a.length;i++){const d=a[i]-a[i-1];d>0?g+=d:l-=d}return l==0?100:100-100/(1+g/l)}
+function atr(cs,n=14){let s=0;for(let i=cs.length-n;i<cs.length;i++)s+=cs[i].h-cs[i].l;return s/n}
+function analyse0(){
+ const cl=candles.map(x=>x.c),e9=ema(cl,9),e21=ema(cl,21),L=cl.length-1,R=rsi(cl),A=atr(candles),p=cl[L];
+ let side='WAIT',why='';
+ const gap=(e9[L]-e21[L])/p;
+ if(gap>.0008&&R<68){side='LONG';why=`EMA 9 is above EMA 21 (uptrend, BUY idea) and RSI is ${R.toFixed(0)}, not overbought.`}
+ else if(gap<-.0008&&R>32){side='SHORT';why=`EMA 9 is below EMA 21 (downtrend, SELL idea) and RSI is ${R.toFixed(0)}, not oversold.`}
+ else why=`Trend is unclear or momentum is stretched (RSI ${R.toFixed(0)}). Waiting is a valid position.`;
+ const d=side=='SHORT'?-1:1,risk=A*1.5;
+ sig={side,why,e9,e21,entry:p,sl:p-d*risk,t1:p+d*risk*1.5,t2:p+d*risk*3,rr:3,conf:Math.min(90,Math.round(50+Math.abs(gap)*8000)),risk}}
+function drawChart(){if(!$('cv').clientWidth)return;
+ const cv=$('cv'),dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+ const g=cv.getContext('2d');g.scale(dpr,dpr);
+ const lv=sig.side!='WAIT'?[sig.entry,sig.sl,sig.t1,sig.t2]:[];
+ let hi=Math.max(...candles.map(x=>x.h),...lv),lo=Math.min(...candles.map(x=>x.l),...lv);const pad=(hi-lo)*.05;hi+=pad;lo-=pad;
+ const pw=46,cw=(W-pw)/candles.length,Y=v=>H-(v-lo)/(hi-lo)*H;
+ g.strokeStyle='#1c2638';g.fillStyle='#8a97ad';g.font='10px system-ui';g.lineWidth=1;
+ for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4,y=Y(v);g.beginPath();g.moveTo(0,y);g.lineTo(W-pw,y);g.stroke();g.fillText(v<100?v.toFixed(2):v.toFixed(0),W-pw+4,y-2)}
+ candles.forEach((x,i)=>{const cx=i*cw+cw/2,up=x.c>=x.o;g.strokeStyle=g.fillStyle=up?'#22c55e':'#ef4444';
+  g.beginPath();g.moveTo(cx,Y(x.h));g.lineTo(cx,Y(x.l));g.stroke();
+  const t=Y(Math.max(x.o,x.c)),b=Y(Math.min(x.o,x.c));g.fillRect(cx-cw*.35,t,cw*.7,Math.max(1,b-t))});
+ [[sig.e9,'#f5b324'],[sig.e21,'#a78bfa']].forEach(([a,c])=>{g.strokeStyle=c;g.lineWidth=1.5;g.beginPath();a.forEach((v,i)=>{const x=i*cw+cw/2;i?g.lineTo(x,Y(v)):g.moveTo(x,Y(v))});g.stroke()});
+ g.setLineDash([4,3]);g.lineWidth=1;g.font='10px system-ui';
+ [[sig.entry,'#3b82f6','ENTRY'],[sig.sl,'#ef4444','SL'],[sig.t1,'#22c55e','T1'],[sig.t2,'#22c55e','T2']].forEach(([v,c,t])=>{if(!lv.length)return;g.strokeStyle=g.fillStyle=c;const y=Y(v);g.beginPath();g.moveTo(0,y);g.lineTo(W-pw,y);g.stroke();g.fillText(t,4,y-3)});
+ g.setLineDash([])}
+function render(){
+ const wl=$('wl');wl.innerHTML='';
+ SYMS[market].forEach(x=>{const ch=(price[x.s]/open[x.s]-1)*100,b=document.createElement('button');b.className='row'+(x.s==cur.s?' on':'');
+  b.innerHTML=`<span style="display:flex;gap:10px;align-items:center"><i class="dot" style="background:${COL[x.s]||'#3b82f6'}">${x.s[0]}</i><span><b>${x.s}</b><small>${x.n}${live[x.s]?' · <span class="up">LIVE</span>':' · DEMO'}</small></span></span><span class="r"><b>${fmt(price[x.s],x.c)}</b><small class="${ch>=0?'up':'dn'}">${ch>=0?'+':''}${ch.toFixed(2)}%</small></span>`;
+  b.style.borderLeft='4px solid '+(COL[x.s]||'#3b82f6');b.onclick=()=>{cur=x;rebuild();show('chart')};wl.appendChild(b)});
+ $('wlTitle').textContent=(market=='crypto'?'Crypto':'NSE')+' watchlist';
+ tick()}
+function tick(){
+ const ch=(price[cur.s]/open[cur.s]-1)*100;
+ $('cSym').textContent=cur.s+' · '+tf;$('cPrice').textContent=fmt(price[cur.s]);$('src').innerHTML=liveC[cur.s]?'<span class="up">● LIVE chart · Delta Exchange</span>':live[cur.s]?'<span class="up">● LIVE price</span> · <span class="wt">demo candles</span>':'<span class="wt">● DEMO data</span>';
+ $('badge').closest('.card').querySelector('h2').textContent='AI Analysis · '+cur.s+' · '+tf;$('tv').href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent((market=='nse'?'NSE:':'')+cur.s)+'&interval='+({'5m':5,'15m':15,'1h':60,'4h':240})[tf];
+ $('cChg').innerHTML=`<b class="${ch>=0?'up':'dn'}">${ch>=0?'+':''}${ch.toFixed(2)}%</b><div class="log">today (demo)</div>`;
+ $('capNow').textContent=fmt(capital,'');if(document.activeElement!==$('rk2'))$('rk2').value=riskPct;$('hs').innerHTML=(live[cur.s]?'<span class="up">● LIVE</span>':'● DEMO')+' · PAPER'+(RG.auto?' · 🤖 AUTO':'');const bd=$('badge');bd.textContent=lab(sig.side);bd.className='badge '+sig.side;
+ $('conf').innerHTML=`Confidence ${sig.conf}%<br>${sig.side=='WAIT'?'No trade suggested':'Demo rule-based signal'}`;
+ const kv=(l,v,c='')=>`<div class="kv"><small>${l}</small><b class="${c}">${v}</b></div>`,w=sig.side=='WAIT';
+ $('lv').innerHTML=w?kv('Entry','—')+kv('Stop loss','—')+kv('Target 1','—')+kv('Risk / Reward','—'):
+  kv('Entry',fmt(sig.entry))+kv('Stop loss',fmt(sig.sl),'dn')+kv('Target 1 ('+RG.rr/2+'R)',fmt(sig.t1),'up')+kv('Target 2 ('+RG.rr+'R)',fmt(sig.t2),'up')+kv('Risk / Reward','1 : '+sig.rr)+kv('Risk per trade',fmt(sz().risk))+kv('Quantity',sz().qty.toFixed(sz().qty<10?4:2))+kv('Position value',fmt(sz().qty*sig.entry));
+ $('why').textContent=sig.why;
+ const okLive=!liveOnly||live[cur.s];const gd=guard();$('appr').disabled=w||!okLive||!!gd;$('lowarn').textContent=(gd&&!w)?'🛡 '+gd:(!okLive&&!w)?'LIVE data is not available for '+cur.s+' right now, so approval is paused. Crypto (BTCUSD, ETHUSD) uses Delta live prices; NSE stocks are demo only. Switch the option off to practise on demo data.':(live[cur.s]?'Entry uses the live '+cur.s+' price when you approve.':'');
+ drawChart();renderPos()}
+function checkPos(){for(let i=positions.length-1;i>=0;i--){const p=positions[i],pr=price[p.s],L=p.side=='LONG';if(RG.be&&!p.b&&(L?pr>=p.t1:pr<=p.t1)){const q=p.qty/2,pp=(pr-p.entry)*q*(L?1:-1);book(pp,p.c);p.qty-=q;p.sl=p.entry;p.b=1;addLog(`Target 1 hit on ${p.s}: booked 50% (${pp>=0?'+':''}${fmt(pp,p.c)}), stop loss moved to entry`);save()}
+ const sl=L?pr<=p.sl:pr>=p.sl,tg=L?pr>=p.t2:pr<=p.t2;
+ if(sl||tg){const pnl=(pr-p.entry)*p.qty*(L?1:-1);book(pnl,p.c);addLog(`AUTO-CLOSED ${lab(p.side)} ${p.s} at ${fmt(pr,p.c)} (${sl?'stop loss hit':'target 2 hit'}), P&L ${pnl>=0?'+':''}${fmt(pnl,p.c)}`);positions.splice(i,1);save()}}}
+function renderPos(){checkPos();renderGoal();
+ const el=$('pos');
+ el.innerHTML=positions.length?'':'<div class="empty">No open paper trades. Approve an AI idea to open one.</div>';
+ positions.forEach((p,i)=>{const pr=price[p.s],pnl=(pr-p.entry)*p.qty*(p.side=='LONG'?1:-1),d=document.createElement('div');d.className='pos';
+  d.innerHTML=`<div><b class="${p.side=='LONG'?'up':'dn'}">${lab(p.side)}</b> <b>${p.s}</b> <small class="${p.live?'up':'wt'}">${p.live?'LIVE':'DEMO'}</small><br><small>Qty ${p.qty.toFixed(p.qty<10?3:1)} @ ${fmt(p.entry,p.c)} · SL ${fmt(p.sl,p.c)} · T1 ${fmt(p.t1,p.c)}</small></div><div class="r"><b class="${pnl>=0?'up':'dn'}">${pnl>=0?'+':''}${fmt(pnl,p.c)}</b><br><button class="cl">Close</button></div>`;
+  d.querySelector('button').onclick=()=>{addLog(`Closed paper ${lab(p.side)} ${p.s}, P&L ${pnl>=0?'+':''}${fmt(pnl,p.c)}`);book(pnl,p.c);positions.splice(i,1);save();renderPos()};
+  el.appendChild(d)});
+ $('log').innerHTML=logs.length?logs.slice(0,8).map(l=>`<div class="log">${l}</div>`).join(''):'<div class="empty">No decisions yet.</div>'}
+function addLog(t){logs.unshift(new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' · '+t);logs=logs.slice(0,30);save()}
+function lab(s){return s=='LONG'?'BUY':s=='SHORT'?'SELL':s}
+function pick(sym){const x=ALL.find(a=>a.s==sym);if(!x)return;market=SYMS.crypto.includes(x)?'crypto':'nse';cur=x;$('t-crypto').className=market=='crypto'?'on':'';$('t-nse').className=market=='nse'?'on':'';rebuild();$('symsel').value=cur.s}
+function show(v){document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('off',!e.dataset.v.split(' ').includes(v)));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==v));$('symsel').value=cur.s;window.scrollTo(0,0);requestAnimationFrame(drawChart)}
+function initNav(){
+ const m=(sel,v)=>{const e=document.querySelector(sel);if(e)(e.closest('.card')||e).dataset.v=v};
+ m('.tabs','home');m('#cap','home');m('#wl','home');m('#gt','home');m('#pos','home chart');m('#cv','chart');m('#badge','chart');m('#log','chart');
+ const sc=document.createElement('div');sc.className='card';sc.dataset.v='chart analysis';
+ const opt=a=>a.map(x=>`<option value="${x.s}">${x.s} · ${x.n}</option>`).join('');
+ sc.innerHTML='<select id="symsel"><optgroup label="Crypto">'+opt(SYMS.crypto)+'</optgroup><optgroup label="NSE India">'+opt(SYMS.nse)+'</optgroup></select>';
+ $('cv').closest('.card').before(sc);$('symsel').onchange=e=>pick(e.target.value);
+ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));show('home')}
+function sz(){const risk=capital*riskPct/100,d=Math.abs(sig.entry-sig.sl)||1;return{risk:RG.amt>0?RG.amt/sig.entry*d:risk,qty:RG.amt>0?Math.min(RG.amt,capital)/sig.entry:Math.min(risk/d,capital/sig.entry)}}
+function initSet(){$('cap').value=capital;$('rsk').value=riskPct;
+ $('cap').onchange=()=>{capital=Math.max(100,+$('cap').value||capital);$('cap').value=capital;save();tick()};
+ $('rsk').onchange=()=>{riskPct=Math.min(5,Math.max(.1,+$('rsk').value||riskPct));$('rsk').value=riskPct;save();tick()};
+ [10000,50000,100000,500000].forEach(v=>{const b=document.createElement('button');b.textContent=v.toLocaleString('en-IN');b.onclick=()=>{capital=v;$('cap').value=v;save();tick()};$('chips').appendChild(b)})}
+initSet();
+const live={},liveC={};
+const SEC={'5m':300,'15m':900,'1h':3600,'4h':14400};
+async function dfetch(p){for(const b of BASES){try{const r=await fetch(b+p);if(r.ok){lastOk=b;return await r.json()}lastErr=b.replace('https://','')+' HTTP '+r.status}catch(e){lastErr=b.replace('https://','')+': '+(e.message||e)}}throw 0}
+async function loadLive(){const s=cur.s,t=tf;try{const end=Math.floor(Date.now()/1000),r=await dfetch(`/v2/history/candles?resolution=${t}&symbol=${DS[s]||s}&start=${end-SEC[t]*70}&end=${end}`);
+ const a=(r.result||[]).sort((x,y)=>x.time-y.time).slice(-60).map(x=>({o:+x.open,h:+x.high,l:+x.low,c:+x.close}));
+ if(a.length<25||!(a[a.length-1].c>0))throw 0;if(s!=cur.s||t!=tf)return;
+ candles=a;price[s]=a[a.length-1].c;live[s]=true;liveC[s]=true;analyse();render()}catch(e){if(s==cur.s){liveC[s]=false;render()}}}
+let pn=0;
+async function poll(){for(const x of SYMS.crypto){try{const r=await dfetch('/v2/tickers/'+(DS[x.s]||x.s)),t=r.result,p=+(t.mark_price||t.close);if(p>0){price[x.s]=p;live[x.s]=true;if(+t.open>0)open[x.s]=+t.open}}catch(e){}}
+ if(cur.c=='$'&&live[cur.s]&&candles.length){const l=candles[candles.length-1];l.c=price[cur.s];l.h=Math.max(l.h,l.c);l.l=Math.min(l.l,l.c);analyse()}
+ if(++pn%10==0&&cur.c=='$')loadLive();autoTrade();if(pn%10==5)autoScan();render()}
+function renderGoal(){
+ const fl=positions.reduce((s,p)=>s+(price[p.s]-p.entry)*p.qty*(p.side=='LONG'?1:-1)*(p.c=='$'?fx:1),0),
+ tot=realized+fl,pct=Math.max(0,Math.min(100,tot/goal*100)),el=Math.max(0,(Date.now()-gStart)/864e5),left=Math.max(0,PD()-el),
+ exp=goal*Math.min(1,el/PD()),need=Math.max(0,goal-tot),perM=left>0?need/(left/30.4):need,perD=left>0?need/left:need,
+ st=tot>=goal?'🎯 Achieved':tot>=exp?'On track':'Behind plan',f=n=>(n<0?'-₹':'₹')+Math.abs(Math.round(n)).toLocaleString('en-IN'),
+ kv=(l,v,c='')=>`<div class="kv"><small>${l}</small><b class="${c}">${v}</b></div>`;
+ $('gbar').style.width=pct+'%';
+ $('gsum').innerHTML=kv('Progress',pct.toFixed(1)+'% of '+f(goal))+kv('Status',st,tot>=exp?'up':'wt')+kv('Booked P&L',f(realized),realized>=0?'up':'dn')+kv('Open P&L',f(fl),fl>=0?'up':'dn')+kv('Days left',Math.ceil(left)+' / '+PD())+kv('Expected by now',f(exp))+kv('Needed / month',f(perM))+kv('Needed / day',f(perD))+kv('Return needed on capital',(goal/capital*100).toFixed(0)+'% in '+RG.months+' months');day();$('stg').innerHTML=kv('Capital',f(capital))+kv('Today booked P&L',f(RG.dayPnl),RG.dayPnl>=0?'up':'dn')+kv('Open P&L',f(fl),fl>=0?'up':'dn')+kv('Trades today',tdn()+' / '+RG.maxTrades)+kv('Open trades',positions.length+' / '+RG.maxOpen)+kv('AI auto-trade',RG.auto?'ON (paper)':'OFF',RG.auto?'up':'')}
+function initGoal(){$('gt').value=goal;$('fx').value=fx;
+ $('gt').onchange=()=>{goal=Math.max(1,+$('gt').value||goal);$('gt').value=goal;save();renderGoal()};
+ $('fx').onchange=()=>{fx=Math.max(1,+$('fx').value||fx);$('fx').value=fx;save();renderGoal()};
+ $('grs').onclick=()=>{if(!confirm('Reset tracker and start a new 1-year period?'))return;gStart=Date.now();realized=0;save();renderGoal()}}
+initGoal();
+async function rebuild(){candles=gen();analyse();render();if(cur.c=='$')await loadLive()}
+$('appr').onclick=()=>{if(sig.side=='WAIT')return;if(liveOnly&&!live[cur.s])return;if(guard())return;
+ const qty=sz().qty;
+ positions.unshift({s:cur.s,c:cur.c,side:sig.side,entry:sig.entry,sl:sig.sl,t1:sig.t1,t2:sig.t2,qty,live:!!live[cur.s]});
+ opened();addLog(`APPROVED paper ${lab(sig.side)} ${cur.s} (${tf}) at ${fmt(sig.entry)}`);save();renderPos();$('pos').scrollIntoView({behavior:'smooth',block:'center'})};
+$('rej').onclick=()=>{addLog(`REJECTED ${lab(sig.side)} idea on ${cur.s} (${tf})`);renderPos()};
+['5m','15m','1h','4h'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.className=t==tf?'on':'';b.onclick=()=>{tf=t;[...$('tf').children].forEach(x=>x.className=x.textContent==t?'on':'');rebuild()};$('tf').appendChild(b)});
+function setM(m){market=m;cur=SYMS[m][0];$('t-crypto').className=m=='crypto'?'on':'';$('t-nse').className=m=='nse'?'on':'';rebuild()}
+$('t-crypto').onclick=()=>setM('crypto');$('t-nse').onclick=()=>setM('nse');
+setInterval(()=>{ALL.forEach(x=>{if(!live[x.s])price[x.s]*=1+(Math.random()-.5)*.0012*x.v});
+ const l=candles[candles.length-1];l.c=price[cur.s];l.h=Math.max(l.h,l.c);l.l=Math.min(l.l,l.c);
+ const keep=sig.side;analyse();SYMS[market].length&&render()},2500);
+addEventListener('resize',drawChart);
+const CAP0='।। कष्टभंजन देव सत्य से ।।',IN='https://api.india.delta.exchange',GL='https://api.delta.exchange';
+let RG={maxDay:2,maxOpen:2,minConf:65,be:true,months:12,rr:3,maxTrades:3,amt:0,auto:false,td:0,tdk:'',region:'auto',cap:CAP0,dk:'',dayPnl:0},BASES=[IN,GL],lastOk='',lastErr='';
+try{Object.assign(RG,JSON.parse(localStorage.getItem('rg')||'{}'))}catch(e){}
+const rgs=()=>{try{localStorage.setItem('rg',JSON.stringify(RG))}catch(e){}};
+const setB=()=>{BASES=RG.region=='in'?[IN]:RG.region=='gl'?[GL]:[IN,GL]};setB();
+const applyCap=()=>document.querySelectorAll('.mantra,#splash .sh').forEach(e=>e.textContent=RG.cap||CAP0);applyCap();
+const PD=()=>Math.round(RG.months*30.4);
+function day(){const k=new Date().toDateString();if(RG.dk!==k){RG.dk=k;RG.dayPnl=0}}
+function book(pnl,c){const v=pnl*(c=='$'?fx:1);realized+=v;day();RG.dayPnl+=v;rgs()}
+function guard(){day();if(tdn()>=RG.maxTrades)return 'Daily limit of '+RG.maxTrades+' trades reached.';if(positions.length>=RG.maxOpen)return 'Max '+RG.maxOpen+' open trades reached. Close one first.';if(RG.dayPnl<=-capital*RG.maxDay/100)return 'Daily loss limit reached. New trades are paused until tomorrow.';if(sig.side!='WAIT'&&sig.conf<RG.minConf)return 'AI confidence '+sig.conf+'% is below your minimum '+RG.minConf+'%.';return ''}
+function manual(side){if(liveOnly&&!live[cur.s])return alert('LIVE data is not available for '+cur.s);const g=guard().replace(/AI confidence.*/,'');if(g)return alert(g);
+ const d=side=='LONG'?1:-1,e=price[cur.s],r=sig.risk,mx=capital*riskPct/100/r,q0=+$('mq').value,qty=Math.min(q0>0?q0:mx,mx),sl=e-d*r,t1=e+d*r*RG.rr/2,t2=e+d*r*RG.rr;
+ if(!confirm(`Paper ${lab(side)} ${qty.toFixed(4)} ${cur.s} at ${fmt(e)}\nStop loss ${fmt(sl)} · Target ${fmt(t1)} / ${fmt(t2)}\nMax loss ${fmt(qty*r)}${q0>qty?' (quantity capped to risk limit)':''}`))return;
+ positions.unshift({s:cur.s,c:cur.c,side,entry:e,sl,t1,t2,qty,live:!!live[cur.s]});opened();addLog(`MANUAL paper ${lab(side)} ${cur.s} at ${fmt(e)}`);save();renderPos()}
+$('mb').onclick=()=>manual('LONG');$('ms').onclick=()=>manual('SHORT');
+$('rgn').value=RG.region;$('rgn').onchange=()=>{RG.region=$('rgn').value;setB();rgs()};
+$('dtest').onclick=async()=>{$('dstat').textContent='Testing...';try{const t=(await dfetch('/v2/tickers/BTCUSD')).result;$('dstat').innerHTML='<span class="up">✅ Connected: live market data (read-only)</span> · BTCUSD $'+(+(t.mark_price||t.close)).toLocaleString()+' · '+lastOk.replace('https://','')}catch(e){$('dstat').innerHTML='<span class="dn">❌ Could not reach Delta. Check internet or try another region.</span>'}};
+[['rd','maxDay',.1,20],['ro','maxOpen',1,10],['rc','minConf',0,95],['gm','months',1,60]].forEach(([id,k,a,b])=>{$(id).value=RG[k];$(id).onchange=()=>{RG[k]=Math.min(b,Math.max(a,+$(id).value||RG[k]));$(id).value=RG[k];rgs();renderGoal();tick()}});
+$('rb').checked=RG.be;$('rb').onchange=()=>{RG.be=$('rb').checked;rgs()};
+$('capIn').value=RG.cap;$('capIn').oninput=()=>{RG.cap=$('capIn').value;rgs();applyCap()};
+const DS={};
+async function resolveSyms(){try{const r=await dfetch('/v2/tickers?contract_types=perpetual_futures'),m={};(r.result||[]).forEach(t=>{if(t.symbol)m[t.symbol.toUpperCase()]=t.symbol});
+ SYMS.crypto.forEach(x=>{const k=m[x.s.toUpperCase()]||m[x.s.toUpperCase().replace(/USD$/,'USDT')];if(k)DS[x.s]=k});return Object.keys(DS).length}catch(e){return -1}}
+$('dtest').onclick=async()=>{const o=$('dstat');o.textContent='Testing...';lastErr='';const n=await resolveSyms();
+ if(n<0){o.innerHTML='<span class="dn">❌ Could not connect to Delta.</span><br>'+(lastErr||'Unknown error')+'<br>Try the other region and check internet. If it says "Failed to fetch", the browser may be blocking Delta (CORS) and a small proxy server is needed.';return}
+ const ok=SYMS.crypto.filter(x=>DS[x.s]).map(x=>DS[x.s]),bad=SYMS.crypto.filter(x=>!DS[x.s]).map(x=>x.s);
+ o.innerHTML='<span class="up">✅ Connected (read-only live data)</span> · '+lastOk.replace('https://','')+'<br>Live: '+ok.join(', ')+(bad.length?'<br><span class="wt">Not found on Delta, using demo: '+bad.join(', ')+'</span>':'');poll();loadLive()};
+$('addb').onclick=()=>{const v=+$('addc').value;if(!(v>0))return;capital+=v;$('cap').value=capital;addLog('Capital added '+v.toLocaleString('en-IN')+', total '+capital.toLocaleString('en-IN'));save();$('addc').value='';tick();renderPos()};
+function backtest(){const cl=candles.map(x=>x.c),e9=ema(cl,9),e21=ema(cl,21);let n=0,w=0,sum=0;
+ for(let i=25;i<candles.length-3;i++){const r=atr(candles.slice(0,i+1))*1.5,g=(e9[i]-e21[i])/cl[i],q=rsi(cl.slice(0,i+1)),d=g>.0008&&q<68?1:g<-.0008&&q>32?-1:0;if(!d)continue;
+  for(let j=i+1;j<Math.min(candles.length,i+13);j++){const c=candles[j],sl=d>0?c.l<=cl[i]-r:c.h>=cl[i]+r,tg=d>0?c.h>=cl[i]+1.5*r:c.l<=cl[i]-1.5*r;
+   if(sl){n++;sum-=1;break}if(tg){n++;w++;sum+=1.5;break}}i+=3}
+ return{n,win:n?Math.round(w/n*100):0,exp:n?sum/n:0}}
+function analyse(){analyse0();if(sig.side=='WAIT')return;{const d=sig.side=='SHORT'?-1:1;sig.t1=sig.entry+d*sig.risk*RG.rr/2;sig.t2=sig.entry+d*sig.risk*RG.rr;sig.rr=RG.rr}
+ const cl=candles.map(x=>x.c),e50=ema(cl,50),L=cl.length-1,A=atr(candles),up=sig.side=='LONG',
+ trend=up?cl[L]>e50[L]&&e50[L]>=e50[L-5]:cl[L]<e50[L]&&e50[L]<=e50[L-5],str=Math.abs(sig.e9[L]-sig.e21[L])/A,bt=backtest();let why='';
+ if(!trend)why='Price is against the bigger EMA 50 trend, so AI skips this trade.';
+ else if(str<.3)why='Market is moving sideways (weak trend), so AI skips this trade.';
+ else if(bt.n>=3&&bt.exp<=0)why=`This strategy lost money on ${cur.s} ${tf} recently (${bt.n} test trades, ${bt.win}% wins), so AI waits.`;
+ if(why){sig.side='WAIT';sig.why=why}else{sig.conf=Math.min(90,sig.conf+(bt.n>=3?Math.round(bt.win/10):0));sig.why+=` Recent backtest: ${bt.n} trades, ${bt.win}% wins.`}}
+$('rk2').onchange=()=>{riskPct=Math.min(5,Math.max(.1,+$('rk2').value||riskPct));$('rk2').value=riskPct;$('rsk').value=riskPct;save();tick()};
+$('rr2').value=RG.rr;$('rr2').onchange=()=>{RG.rr=Math.min(6,Math.max(1,+$('rr2').value||RG.rr));$('rr2').value=RG.rr;rgs();analyse();tick()};
+$('wurl').value=RG.wurl||'';
+$('wbal').onclick=async()=>{RG.wurl=$('wurl').value.trim();rgs();const o=$('wst');o.textContent='Loading...';
+ try{const r=await fetch(RG.wurl),j=await r.json(),a=j.result||[];if(!r.ok||!a.length)throw new Error(JSON.stringify(j).slice(0,140));
+  const g=s=>a.find(x=>x.asset_symbol==s),inr=g('INR'),u=g('USDT')||g('USD'),v=inr?+inr.balance:u?+u.balance*fx:0;if(!(v>0))throw new Error('No INR/USD balance found');
+  capital=Math.round(v*100)/100;$('cap').value=capital;save();tick();o.innerHTML='<span class="up">✅ Capital set from your Delta wallet: ₹'+capital.toLocaleString('en-IN')+'</span> ('+a.map(x=>x.asset_symbol+' '+(+x.balance).toFixed(2)).join(', ')+')'}
+ catch(e){o.innerHTML='<span class="dn">❌ '+(e.message||e)+'</span>'}};
+const lastAuto={};
+function tdn(){const k=new Date().toDateString();if(RG.tdk!==k){RG.tdk=k;RG.td=0}return RG.td}
+function opened(){tdn();RG.td++;rgs()}
+function autoTrade(){if(!RG.auto||!sig||sig.side=='WAIT'||(liveOnly&&!live[cur.s])||guard())return;
+ if(positions.some(p=>p.s==cur.s)||Date.now()-(lastAuto[cur.s]||0)<SEC[tf]*3000)return;lastAuto[cur.s]=Date.now();
+ positions.unshift({s:cur.s,c:cur.c,side:sig.side,entry:sig.entry,sl:sig.sl,t1:sig.t1,t2:sig.t2,qty:sz().qty,live:!!live[cur.s]});
+ opened();addLog(`AI AUTO paper ${lab(sig.side)} ${cur.s} (${tf}) at ${fmt(sig.entry)}`);save();renderPos()}
+$('au').checked=RG.auto;$('au').onchange=()=>{RG.auto=$('au').checked;rgs();autoTrade()};
+[['mt','maxTrades',1,50],['am','amt',0,1e9]].forEach(([id,k,a,b])=>{$(id).value=RG[k];$(id).onchange=()=>{RG[k]=Math.min(b,Math.max(a,+$(id).value||0));if(k=='maxTrades'&&!RG[k])RG[k]=1;$(id).value=RG[k];rgs();tick()}});
+async function getC(s,t){try{const end=Math.floor(Date.now()/1000),r=await dfetch(`/v2/history/candles?resolution=${t}&symbol=${DS[s]||s}&start=${end-SEC[t]*70}&end=${end}`),a=(r.result||[]).sort((x,y)=>x.time-y.time).slice(-60).map(x=>({o:+x.open,h:+x.high,l:+x.low,c:+x.close}));return a.length>=25&&a[a.length-1].c>0?a:null}catch(e){return null}}
+let scanning=false;
+async function autoScan(){if(!RG.auto||scanning)return;scanning=true;
+ try{for(const x of SYMS.crypto){if(x.s==cur.s||!live[x.s]||positions.some(p=>p.s==x.s)||Date.now()-(lastAuto[x.s]||0)<SEC[tf]*3000)continue;
+  const a=await getC(x.s,tf);if(!a)continue;const sv=[candles,sig,cur];cur=x;candles=a;analyse();const sg=sig,gd=sg.side=='WAIT'?'WAIT':guard(),q=sz().qty;candles=sv[0];sig=sv[1];cur=sv[2];
+  if(gd){if(gd!='WAIT'&&!/confidence/.test(gd))break;continue}
+  lastAuto[x.s]=Date.now();positions.unshift({s:x.s,c:x.c,side:sg.side,entry:sg.entry,sl:sg.sl,t1:sg.t1,t2:sg.t2,qty:q,live:true});opened();addLog(`AI AUTO paper ${lab(sg.side)} ${x.s} (${tf}) at ${fmt(sg.entry,x.c)}`);save();renderPos()}}catch(e){}
+ scanning=false}
+(function(){const s=document.getElementById('splash');let d=0;const go=()=>{if(d)return;d=1;s.classList.add('out');setTimeout(()=>s.remove(),750)};s.onclick=go;setTimeout(go,3400)})();
+let liveOnly=true;try{liveOnly=localStorage.getItem('lo')!=='0'}catch(e){}
+$('lo').checked=liveOnly;$('lo').onchange=()=>{liveOnly=$('lo').checked;try{localStorage.setItem('lo',liveOnly?'1':'0')}catch(e){}tick()};
+initNav();rebuild();resolveSyms().then(()=>{poll();if(cur.c=='$')loadLive()});setInterval(poll,6000);
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
